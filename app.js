@@ -398,6 +398,34 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // Fast 1-Click Quick Pills for Location
+    const locationInput = document.getElementById('weddingLocation');
+    const locationPills = document.querySelectorAll('#locationQuickPills .quick-pill');
+
+    locationPills.forEach(pill => {
+        pill.addEventListener('click', () => {
+            const loc = pill.dataset.loc;
+            if (locationInput) {
+                locationInput.value = loc;
+            }
+            locationPills.forEach(p => p.classList.remove('active'));
+            pill.classList.add('active');
+        });
+    });
+
+    if (locationInput) {
+        locationInput.addEventListener('input', () => {
+            const current = (locationInput.value || '').trim().toLowerCase();
+            locationPills.forEach(p => {
+                if (current && p.dataset.loc.toLowerCase() === current) {
+                    p.classList.add('active');
+                } else {
+                    p.classList.remove('active');
+                }
+            });
+        });
+    }
+
     const resetBookingFormView = () => {
         if (formCard) formCard.classList.remove('is-submitted');
         if (bookingForm) {
@@ -415,6 +443,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (el) el.value = '';
             });
             servicePills.forEach(p => p.classList.remove('active'));
+            locationPills.forEach(p => p.classList.remove('active'));
         }
         if (bookingStatus) {
             bookingStatus.className = 'booking-status';
