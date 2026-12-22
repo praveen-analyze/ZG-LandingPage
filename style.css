@@ -207,34 +207,36 @@ header {
     left: 0;
     width: 100%;
     z-index: 1000;
-    background: rgba(251, 246, 239, .88);
-    backdrop-filter: blur(15px);
-    -webkit-backdrop-filter: blur(15px);
-    border-bottom: 1px solid rgba(36, 26, 29, .08);
+    /* Transparent over the hero video, turns solid dark once scrolled */
+    background: transparent;
+    border-bottom: 1px solid transparent;
     transition: var(--transition-smooth);
 }
 
 header.scrolled {
-    background: rgba(251, 246, 239, .97);
-    box-shadow: 0 4px 30px rgba(36, 26, 29, .05);
+    background: #181818;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, .25);
 }
 
 .nav-container {
+    position: relative;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    height: 90px;
+    gap: 1.5rem;
+    height: 110px;
     transition: var(--transition-smooth);
 }
 
 header.scrolled .nav-container {
-    height: 70px;
+    height: 76px;
 }
 
 .logo {
     display: flex;
     align-items: center;
     gap: .75rem;
+    flex-shrink: 0;
     font-family: var(--font-serif);
     font-size: 1.55rem;
     font-weight: 700;
@@ -245,8 +247,8 @@ header.scrolled .nav-container {
 }
 
 .logo img {
-    height: 60px;
-    width: 60px;
+    height: 56px;
+    width: 56px;
     object-fit: contain;
     flex-shrink: 0;
     transition: var(--transition-smooth);
@@ -258,22 +260,25 @@ header.scrolled .logo img {
 }
 
 .logo span {
-    color: var(--pink);
+    color: var(--ivory);
     font-weight: 400;
 }
 
 .nav-menu {
     display: flex;
-    gap: 2.4rem;
+    flex: 1;
+    justify-content: center;
+    gap: 2rem;
     align-items: center;
 }
 
 .nav-link {
+    font-family: var(--font-serif);
     font-size: .82rem;
     font-weight: 600;
-    letter-spacing: 1.5px;
+    letter-spacing: .28em;
     text-transform: uppercase;
-    color: var(--ink-soft);
+    color: var(--white);
     position: relative;
     padding: .5rem 0;
 }
@@ -307,7 +312,7 @@ header.scrolled .logo img {
     display: flex;
     align-items: center;
     gap: .5rem;
-    color: var(--pink);
+    color: var(--white);
     font-size: .95rem;
     font-weight: 600;
 }
@@ -320,6 +325,24 @@ header.scrolled .logo img {
     width: 16px;
     height: 16px;
     fill: currentColor;
+}
+
+.header-call-btn {
+    display: none;
+    color: var(--white);
+    border-color: rgba(255, 255, 255, .45);
+}
+
+.header-call-btn:hover {
+    background-color: var(--white);
+    border-color: var(--white);
+    color: var(--ink);
+}
+
+.header-call-btn svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
 }
 
 /* Mobile Menu Button */
@@ -337,19 +360,57 @@ header.scrolled .logo img {
 .menu-toggle span {
     width: 25px;
     height: 2px;
-    background-color: var(--ink);
+    background-color: var(--white);
     transition: var(--transition-smooth);
 }
 
 /* ================= HERO ================= */
 .hero {
-    padding: 160px 0 90px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 150px 0 90px;
     overflow: hidden;
+}
+
+.hero .container {
+    width: 100%;
+}
+
+/* Full-screen background video with a dark overlay for text contrast */
+.hero-bg-video {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.hero-bg-video::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0, 0, 0, .45) 0%, rgba(0, 0, 0, .3) 40%, rgba(0, 0, 0, .55) 100%);
+}
+
+.hero-bg-video video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hero-inner {
+    position: relative;
+    z-index: 1;
 }
 
 .hero-inner {
     display: grid;
-    grid-template-columns: 1.05fr .95fr;
+    grid-template-columns: 1fr;
     gap: 3.5rem;
     align-items: center;
 }
@@ -362,6 +423,23 @@ header.scrolled .logo img {
     font-size: clamp(2.7rem, 5.4vw, 4rem);
     line-height: 1.1;
     margin-bottom: 1.4rem;
+    color: var(--white);
+    text-shadow: 0 2px 20px rgba(0, 0, 0, .35);
+}
+
+.hero .eyebrow {
+    color: var(--white);
+}
+
+.hero .btn-outline {
+    color: var(--white);
+    border-color: rgba(255, 255, 255, .6);
+}
+
+.hero .btn-outline:hover {
+    background-color: var(--white);
+    border-color: var(--white);
+    color: var(--ink);
 }
 
 .hero h1 em {
@@ -371,7 +449,7 @@ header.scrolled .logo img {
 
 .hero-desc {
     font-size: clamp(1rem, 1.7vw, 1.1rem);
-    color: var(--ink-soft);
+    color: rgba(255, 255, 255, .92);
     max-width: 500px;
     margin-bottom: 1.9rem;
 }
@@ -385,7 +463,7 @@ header.scrolled .logo img {
 
 .hero-micro {
     font-size: 13px;
-    color: var(--ink-soft);
+    color: rgba(255, 255, 255, .8);
     letter-spacing: .02em;
 }
 
@@ -2267,27 +2345,48 @@ footer {
     display: none;
 }
 
-/* ================= FLOATING WHATSAPP BUTTON ================= */
-.whatsapp-float {
+/* ================= FLOATING ACTION BUTTONS ================= */
+.floating-actions {
     position: fixed;
     right: 24px;
     bottom: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    z-index: 150;
+}
+
+.call-float,
+.whatsapp-float {
     width: 58px;
     height: 58px;
     border-radius: 50%;
-    background: #25D366;
     color: var(--white);
     display: flex;
     align-items: center;
     justify-content: center;
     box-shadow: 0 10px 26px rgba(36, 26, 29, .3);
-    z-index: 150;
     transition: var(--transition-smooth);
 }
 
+.call-float {
+    background: var(--pink);
+}
+
+.whatsapp-float {
+    background: #25D366;
+}
+
+.call-float:hover,
 .whatsapp-float:hover {
     transform: translateY(-3px) scale(1.05);
     box-shadow: 0 14px 30px rgba(36, 26, 29, .38);
+}
+
+.call-float svg {
+    width: 26px;
+    height: 26px;
 }
 
 .whatsapp-float svg {
@@ -2409,20 +2508,43 @@ footer {
     }
 }
 
-@media (max-width: 768px) {
+/* Collapse to hamburger menu when the nav no longer fits */
+@media (max-width: 1240px) {
+    .nav-menu {
+        flex: none;
+    }
+
+    .logo img {
+        height: 48px;
+        width: 48px;
+    }
+
+    header.scrolled .logo img {
+        height: 40px;
+        width: 40px;
+    }
+
+    .nav-container {
+        height: 90px;
+    }
+
+    header.scrolled .nav-container {
+        height: 70px;
+    }
+
     .nav-menu {
         position: fixed;
         top: 90px;
         left: -100%;
         width: 100%;
         height: calc(100vh - 90px);
-        background: var(--ivory);
+        background: #181818;
         flex-direction: column;
         justify-content: center;
         gap: 2.2rem;
         transition: var(--transition-smooth);
         z-index: 999;
-        box-shadow: 0 10px 30px rgba(0, 0, 0, .06);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, .25);
     }
 
     header.scrolled .nav-menu {
@@ -2453,13 +2575,86 @@ footer {
     .nav-right {
         margin-right: 1.2rem;
     }
+}
 
+@media (max-width: 768px) {
     .hero {
         padding-top: 130px;
+    }
+
+    .nav-right .phone-link {
+        display: none;
+    }
+
+    .nav-right {
+        gap: .65rem;
+        margin-right: 0;
+        margin-left: auto;
+    }
+
+    .header-call-btn {
+        display: inline-flex;
+        padding: .6rem 1rem;
+        font-size: .74rem;
+        letter-spacing: 1px;
+        gap: 6px;
+    }
+
+    #headerBookNow {
+        padding: .6rem 1rem;
+        font-size: .74rem;
+        letter-spacing: 1px;
+    }
+
+    .nav-menu-mobile-extra {
+        display: flex !important;
+        flex-direction: column;
+        align-items: center;
+        gap: 1.1rem;
+        margin-top: .5rem;
+    }
+
+    .mobile-call-btn {
+        color: var(--white);
+        border-color: rgba(255, 255, 255, .45);
+    }
+
+    .mobile-call-btn:hover {
+        background-color: var(--white);
+        border-color: var(--white);
+        color: var(--ink);
+    }
+
+    .mobile-call-btn svg {
+        width: 16px;
+        height: 16px;
+        flex-shrink: 0;
     }
 }
 
 @media (max-width: 640px) {
+    .floating-actions {
+        right: 16px;
+        bottom: 16px;
+        gap: 10px;
+    }
+
+    .call-float,
+    .whatsapp-float {
+        width: 50px;
+        height: 50px;
+    }
+
+    .call-float svg {
+        width: 22px;
+        height: 22px;
+    }
+
+    .whatsapp-float svg {
+        width: 26px;
+        height: 26px;
+    }
+
     .why-grid {
         grid-template-columns: 1fr;
     }
@@ -2600,20 +2795,35 @@ footer {
 }
 
 @media (max-width: 480px) {
-    .nav-right .phone-link {
-        display: none;
+    header .nav-container {
+        padding: 0 1rem;
+        gap: .6rem;
     }
 
-    .nav-menu-mobile-extra {
-        display: flex !important;
-        flex-direction: column;
-        align-items: center;
-        gap: 1.3rem;
-        margin-top: .5rem;
+    .nav-right {
+        gap: .45rem;
+    }
+
+    .header-call-btn,
+    #headerBookNow {
+        padding: .5rem .75rem;
+        font-size: .68rem;
+        letter-spacing: .7px;
+        gap: 5px;
+    }
+
+    .header-call-btn svg {
+        width: 12px;
+        height: 12px;
     }
 
     .logo {
         font-size: 1.4rem;
+    }
+
+    .logo img {
+        height: 42px;
+        width: 42px;
     }
 }
 
@@ -2669,6 +2879,7 @@ footer {
         font-size: 0.7rem;
     }
 }
+
 /* ================= CONTACT FORM — REFRESHED UI (design-only overrides) ================= */
 .form-card {
     background:
